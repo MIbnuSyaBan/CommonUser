@@ -1,5 +1,4 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
-// Use of this file is governed by the Unreal Engine End User License Agreement in LICENSE.txt (https://www.unrealengine.com/eula), unless a custom license from Epic governs your use.
 #include "CommonUserBasicPresence.h"
 #include "CommonSessionSubsystem.h"
 #include "Engine/GameInstance.h"
@@ -45,13 +44,18 @@ FString UCommonUserBasicPresence::SessionStateToBackendKey(ECommonSessionInforma
 	{
 	case ECommonSessionInformationState::OutOfGame:
 		return PresenceStatusMainMenu;
+		break;
 	case ECommonSessionInformationState::Matchmaking:
 		return PresenceStatusMatchmaking;
+		break;
 	case ECommonSessionInformationState::InGame:
 		return PresenceStatusInGame;
+		break;
 	default:
 		UE_LOG(LogUserBasicPresence, Error, TEXT("UCommonUserBasicPresence::SessionStateToBackendKey: Found unknown enum value %d"), (uint8)SessionStatus);
 		return TEXT("Unknown");
+		break;
+
 	}
 }
 
